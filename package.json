@@ -1,0 +1,42 @@
+{
+  "name": "expo-builder",
+  "version": "0.1.0",
+  "description": "Local Android APK and Bazaar App Bundle builds with an Expo project's own SDK",
+  "type": "module",
+  "bin": {
+    "expo-builder": "./dist/cli/index.js"
+  },
+  "exports": {
+    "./android-plugin": "./dist/android/plugin.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.cjs",
+    "tools/VerifyBundle.java",
+    "tools/gradle.properties",
+    "tools/myket-maven.init.gradle",
+    "tools/platform-37.0-package.xml",
+    "tools/sdk-packages.json"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli/index.js',0o755)\"",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "validate": "npm run lint && prettier --check . && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@typescript-eslint/eslint-plugin": "^8.70.1",
+    "@typescript-eslint/parser": "^8.70.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.3"
+  }
+}

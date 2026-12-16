@@ -1,0 +1,14 @@
+/.idea
+node_modules/
+dist/
+*.tgz
+build/
+*.log
+.env*
+credentials/
+credentials.json
+*.keystore
+*.jks
+*.p12
+*.key
+*.pem

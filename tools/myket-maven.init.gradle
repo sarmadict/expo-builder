@@ -1,0 +1,29 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def upstreams = [
+    'maven.google.com', 'dl.google.com', 'plugins.gradle.org', 'jitpack.io', 'www.jitpack.io',
+    'jcenter.bintray.com', 'repo.maven.apache.org', 'repo1.maven.org',
+    'mvnrepository.com', 'maven.fabric.io', 'developer.huawei.com',
+]
+def mirror = uri('https://maven.myket.ir/')
+
+def redirect = { repositories ->
+    repositories.withType(MavenArtifactRepository).all { repository ->
+        if (repository.url?.host in upstreams) {
+            repository.url = mirror
+        }
+    }
+}
+
+gradle.beforeSettings { settings ->
+    // Settings without explicit plugin repositories would fall back to the Gradle Plugin Portal.
+    settings.pluginManagement.repositories.maven { url = mirror }
+    redirect(settings.pluginManagement.repositories)
+    redirect(settings.dependencyResolutionManagement.repositories)
+    redirect(settings.buildscript.repositories)
+}
+
+gradle.beforeProject { project ->
+    redirect(project.buildscript.repositories)
+    redirect(project.repositories)
+}

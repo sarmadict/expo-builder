@@ -1,0 +1,49 @@
+[
+  {
+    "sdk": [57],
+    "path": "platforms/android-36",
+    "archive": "platform-36_r02.zip",
+    "size": 65878410,
+    "checksum": "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576",
+    "required": ["android.jar"]
+  },
+  {
+    "sdk": [58],
+    "path": "platforms/android-37.0",
+    "archive": "platform-37.0_r01.zip",
+    "checksum": "19bdcf42de0cb0e9500a27da6833fc30cdd49a7ec690aa5cabaa0ef893af9ebe",
+    "required": ["android.jar", "package.xml"]
+  },
+  {
+    "sdk": [58],
+    "path": "build-tools/37.0.0",
+    "archive": "build-tools_r37_linux.zip",
+    "size": 66135704,
+    "checksum": "70954e99f4c3d9d46ee70fa32624672fe7cd6ebe",
+    "required": ["aapt2", "apksigner", "zipalign"]
+  },
+  {
+    "sdk": [57, 58],
+    "path": "build-tools/36.0.0",
+    "archive": "build-tools_r36_linux.zip",
+    "size": 63737259,
+    "checksum": "b0b6376977657e8ad9b969bacf4093601da2c6fb",
+    "required": ["aapt2", "apksigner", "zipalign"]
+  },
+  {
+    "sdk": [57, 58],
+    "path": "ndk/27.1.12297006",
+    "archive": "android-ndk-r27b-linux.zip",
+    "size": 663976775,
+    "checksum": "6fc476b2e57d7c01ac0c95817746b927035b9749",
+    "required": ["build/cmake/android.toolchain.cmake"]
+  },
+  {
+    "sdk": [57, 58],
+    "path": "cmake/3.22.1",
+    "archive": "cmake-3.22.1-linux.zip",
+    "size": 22308647,
+    "checksum": "fd0a48b4a758310df8c7aa51f59840ed48fe7ed8",
+    "required": ["bin/cmake", "bin/ninja"]
+  }
+]
